@@ -238,4 +238,20 @@
     <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://flexarion.eu/devlog/game-design-puzzles-debogage/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flexarion.eu/en/devlog/designing-debugging-puzzles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/"/>
+  </url>
+  <url>
+    <loc>https://flexarion.eu/en/devlog/designing-debugging-puzzles/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flexarion.eu/en/devlog/designing-debugging-puzzles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/"/>
+  </url>
 </urlset>

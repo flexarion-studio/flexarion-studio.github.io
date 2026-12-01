@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game design : concevoir des puzzles de débogage | Flexarion</title>
+<meta name="description" content="Making-of des consoles de Vesper Protocol : pourquoi on a remplacé la programmation par le débogage, le budget de modifications et la courbe de difficulté.">
+<link rel="canonical" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/">
+<link rel="alternate" hreflang="fr" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/">
+<link rel="alternate" hreflang="en" href="https://flexarion.eu/en/devlog/designing-debugging-puzzles/">
+<link rel="alternate" hreflang="x-default" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Camille Roux">
+<meta name="theme-color" content="#f1eee6">
+<meta property="og:site_name" content="Flexarion">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Game design : concevoir des puzzles de débogage | Flexarion">
+<meta property="og:description" content="Making-of des consoles de Vesper Protocol : pourquoi on a remplacé la programmation par le débogage, le budget de modifications et la courbe de difficulté.">
+<meta property="og:url" content="https://flexarion.eu/devlog/game-design-puzzles-debogage/">
+<meta property="og:image" content="https://flexarion.eu/assets/img/og-flexarion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bannière du studio Flexarion : Vesper Protocol, jeu vidéo de science-fiction">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Game design : concevoir des puzzles de débogage | Flexarion">
+<meta name="twitter:description" content="Making-of des consoles de Vesper Protocol : pourquoi on a remplacé la programmation par le débogage, le budget de modifications et la courbe de difficulté.">
+<meta name="twitter:image" content="https://flexarion.eu/assets/img/og-flexarion.png">
+<link rel="icon" href="https://flexarion.eu/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://flexarion.eu/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="https://flexarion.eu/assets/img/logo-flexarion.png">
+<link rel="alternate" type="application/rss+xml" title="Devlog Flexarion (RSS)" href="https://flexarion.eu/feed.xml">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://flexarion.eu/"},{"@type":"ListItem","position":2,"name":"Devlog","item":"https://flexarion.eu/devlog/"},{"@type":"ListItem","position":3,"name":"Puzzles de débogage","item":"https://flexarion.eu/devlog/game-design-puzzles-debogage/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://flexarion.eu/devlog/game-design-puzzles-debogage/#article","headline":"Concevoir des puzzles de débogage : le making-of des consoles de Vesper Protocol","description":"Making-of des consoles de Vesper Protocol : pourquoi on a remplacé la programmation par le débogage, le budget de modifications et la courbe de difficulté.","url":"https://flexarion.eu/devlog/game-design-puzzles-debogage/","mainEntityOfPage":"https://flexarion.eu/devlog/game-design-puzzles-debogage/","datePublished":"2026-12-01T09:00:00+01:00","dateModified":"2026-12-01T09:00:00+01:00","inLanguage":"fr","image":"https://flexarion.eu/assets/img/og-flexarion.png","author":{"@type":"Person","name":"Camille Roux"},"publisher":{"@id":"https://flexarion.eu/#organisation"},"isPartOf":{"@type":"Blog","name":"Devlog Flexarion","url":"https://flexarion.eu/devlog/"},"about":{"@type":"VideoGame","@id":"https://flexarion.eu/vesper-protocol/#jeu","name":"Vesper Protocol","url":"https://flexarion.eu/vesper-protocol/"},"keywords":"game design, conception de puzzles, puzzle de débogage, jeu de programmation, courbe de difficulté, level design, Vesper Protocol","articleSection":"Game design","license":"https://creativecommons.org/licenses/by-nc/4.0/","wordCount":1350}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="Flexarion, retour à l'accueil">
+      <img src="../../assets/img/logo-flexarion.svg" alt="Logo du studio Flexarion" width="36" height="36">
+      <span>FLEXARION</span>
+    </a>
+    <nav aria-label="Navigation principale"><ul class="menu"><li><a href="../../">Accueil</a></li><li><a href="../../studio/">Le studio</a></li><li><a href="../../vesper-protocol/">Le jeu</a></li><li><a href="../../codex/">Codex</a></li><li><a href="../../demo/">Démo</a></li><li><a href="../../devlog/" aria-current="page">Devlog</a></li><li><a href="../../contact/">Contact & presse</a></li><li><a href="../../en/devlog/designing-debugging-puzzles/" hreflang="en" lang="en">English</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenu">
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../../devlog/">Devlog</a></li><li aria-current="page">Puzzles de débogage</li></ol></nav>
+
+<article class="wrap section prose">
+  <header>
+    <p class="meta">Devlog #7 · Game design · <time datetime="2026-12-01">1er décembre 2026</time> · par Camille Roux</p>
+    <h1>Concevoir des puzzles de débogage : le making-of des consoles de Vesper Protocol</h1>
+    <p class="lead">Dans la démo 0.4, le joueur écrivait des routines. Dans la démo 0.5, il corrige un firmware écrit
+    par quelqu'un d'autre. Ce changement a transformé nos puzzles. Voici comment on est passés de l'un à l'autre,
+    et ce qu'on a appris en concevant les huit consoles de la démo.</p>
+  </header>
+
+  <nav aria-label="Sommaire">
+    <p class="kicker">Sommaire</p>
+    <ol>
+      <li><a href="#premiere-version">Première version : écrire du code</a></li>
+      <li><a href="#corriger">Le déclic : corriger au lieu d'écrire</a></li>
+      <li><a href="#console">Anatomie d'une console « firmware glyphe »</a></li>
+      <li><a href="#budget">Le budget de modifications</a></li>
+      <li><a href="#courbe">Huit consoles, une courbe de difficulté</a></li>
+      <li><a href="#verificateur">Un vérificateur pour ne jamais livrer un puzzle cassé</a></li>
+      <li><a href="#lecons">Trois leçons de conception</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="premiere-version">Première version : écrire du code</h2>
+  <p>La démo 0.4.2 donnait au joueur deux registres de trois trits (des chiffres qui valent −1, 0 ou +1) et
+  sept instructions : ROT, NEG, ROL, CPY, MIN, MAX et ADD. Chaque porte attendait une valeur précise, et il fallait
+  écrire la routine qui l'obtenait. Nous avons détaillé cette logique dans
+  <a href="../logique-ternaire-jeu-hacking/">la logique ternaire expliquée par un jeu</a>.</p>
+  <p>Sur le papier, c'était un bon <strong>jeu de programmation</strong>. Mais chaque puzzle commençait
+  devant une page blanche. Sept instructions, deux registres, aucune piste : la tentation était d'essayer des
+  combinaisons au hasard plutôt que de réfléchir. Et surtout, ce n'était pas ce que fait un intrus face à une
+  machine inconnue. Il ne réécrit pas le système : il le lit, trouve ce qui cloche et le détourne.</p>
+
+  <h2 id="corriger">Le déclic : corriger au lieu d'écrire</h2>
+  <p>Pour la 0.5, nous avons retourné le problème. Chaque console arrive avec un <strong>firmware déjà
+  écrit</strong>, et bogué. Le joueur voit la mémoire de départ, la clé à obtenir, et la liste des
+  instructions. Son travail : trouver la ligne fautive et la corriger.</p>
+  <p>Ce simple renversement change tout :</p>
+  <ul class="ticks">
+    <li><strong>Plus de page blanche.</strong> Le code existe, il suffit de le comprendre. Lire est plus facile qu'écrire, et c'est un vrai savoir-faire.</li>
+    <li><strong>Le fantasme du piratage est respecté.</strong> On n'invente pas le système, on exploite son erreur.</li>
+    <li><strong>La difficulté se règle finement.</strong> Une erreur ou deux, trois lignes ou quatre : chaque paramètre se dose.</li>
+  </ul>
+  <p>Nous avons aussi réduit le vocabulaire. La 0.5 n'a plus que quatre instructions, et elles agissent sur
+  une grille visible plutôt que sur des registres abstraits : <code>ROT</code> fait tourner les glyphes
+  (− → 0 → +), <code>INV</code> les inverse (+ ↔ −), <code>DCL</code> décale une ligne, <code>ECH</code>
+  échange deux lignes ou deux colonnes. Quatre verbes, tous visibles en un coup d'œil.</p>
+
+  <h2 id="console">Anatomie d'une console « firmware glyphe »</h2>
+  <p>Prenons la deuxième console du jeu, la <em>Cloison 12-B</em>. La mémoire contient une seule ligne de trois
+  glyphes, et le firmware livré fait deux opérations :</p>
+  <pre><code>MÉMOIRE   + + 0
+0x4A00    DCL L1     décale la ligne 1 vers la gauche   → + 0 +
+0x4A0C    INV L1     inverse la ligne 1                 → − 0 −
+FIN       compare la mémoire à la clé
+
+CLÉ       − + −      ✗ la case du milieu ne correspond pas</code></pre>
+  <p>Le joueur dispose de trois modes. <strong>LIRE</strong> pose un point d'arrêt : cliquer sur une ligne
+  affiche la mémoire juste avant elle. <strong>PATCH</strong> remplace une instruction par une autre.
+  <strong>SAUT</strong> neutralise une ligne. Ici, en lisant ligne par ligne, on voit que le décalage est correct
+  et que c'est l'inversion qui abîme le résultat : elle laisse le 0 du milieu intact, alors que la clé attend
+  un +. Il faut la remplacer par <code>ROT L1</code>, qui transforme + 0 + en − + −.</p>
+  <p>Une fois le patch prêt, <strong>INJECTER</strong> exécute le firmware ligne par ligne, à l'écran.
+  Si la mémoire finale ne correspond pas, les cases fautives passent en rouge et la combinaison du joueur
+  chauffe un peu. L'échec coûte quelque chose, mais il renseigne aussi.</p>
+  <p>Chaque ligne affiche aussi son « code alien », une suite de mots de trois glyphes, avec la traduction à
+  côté. C'est purement décoratif, mais ça donne l'impression de lire une machine qui ne nous était pas destinée.</p>
+
+  <h2 id="budget">Le budget de modifications</h2>
+  <p>La mécanique qui a le plus compté est la plus simple : un compteur. Chaque console autorise un nombre
+  limité de modifications (PATCH ou SAUT). Sur la plupart, c'est <strong>une seule</strong>.</p>
+  <p>Sans limite, le joueur peut tout remplacer jusqu'à tomber sur la bonne combinaison. Avec une seule
+  modification, il doit d'abord comprendre où est l'erreur. Le budget transforme une recherche à l'aveugle en
+  raisonnement. Il sert aussi d'indice : « deux modifications » annonce qu'il y a deux erreurs à trouver.</p>
+
+  <h2 id="courbe">Huit consoles, une courbe de difficulté</h2>
+  <p>La démo compte huit consoles, et chacune ajoute <strong>une seule idée</strong> à la précédente :</p>
+  <table class="facts">
+    <thead><tr><th scope="col">Console</th><th scope="col">Grille</th><th scope="col">Lignes</th><th scope="col">Budget</th><th scope="col">Ce qu'elle apprend</th></tr></thead>
+    <tbody>
+      <tr><td>Sas 12-A</td><td>1 × 3</td><td>2</td><td>1</td><td>Tutoriel en 5 étapes : lire, trouver la ligne en trop, la sauter</td></tr>
+      <tr><td>Cloison 12-B</td><td>1 × 3</td><td>2</td><td>1</td><td>Aucune ligne en trop : l'une fait la mauvaise opération (PATCH)</td></tr>
+      <tr><td>Relais d'énergie 2-C</td><td>2 × 3</td><td>3</td><td>1</td><td>Deux lignes de mémoire et les colonnes</td></tr>
+      <tr><td>Porte du noyau 2-D</td><td>3 × 3</td><td>4</td><td>2</td><td>Deux erreurs dans le même firmware</td></tr>
+      <tr><td>Nœuds α, β, γ</td><td>2 × 3</td><td>2 ou 3</td><td>1</td><td>Révisions rapides pendant le combat contre GARDIEN-12</td></tr>
+      <tr><td>Noyau de GARDIEN-12</td><td>3 × 3</td><td>3</td><td>3</td><td>Plus de firmware : il faut l'écrire en entier</td></tr>
+    </tbody>
+  </table>
+  <p>La dernière console boucle la boucle : après sept puzzles de correction, le joueur écrit enfin son propre
+  firmware, trois instructions sur des emplacements vides. C'est l'ancienne mécanique de la 0.4, mais elle arrive
+  au moment où le joueur maîtrise les quatre verbes. La page blanche n'effraie plus.</p>
+  <p>Les nœuds α, β et γ jouent un autre rôle. Ils se résolvent pendant le combat contre GARDIEN-12, le boss
+  du troisième secteur, qui tourne plus vite et gagne un rayon à mesure que les nœuds tombent. Les puzzles sont donc courts
+  exprès : la pression vient de l'environnement, pas de la console. Le fonctionnement des Gardiens est raconté
+  dans <a href="../ia-gardiens-aliens/">le devlog sur leur IA</a>.</p>
+
+  <h2 id="verificateur">Un vérificateur pour ne jamais livrer un puzzle cassé</h2>
+  <p>Un puzzle de débogage a deux façons d'être raté : être impossible dans son budget, ou être déjà résolu
+  par le firmware livré. Pour éviter les deux, le jeu embarque un petit vérificateur. Il essaie toutes les
+  modifications possibles dans la limite du budget et compte les solutions.</p>
+  <pre><code>puzzle p1 solutions 1
+puzzle p2 solutions 1
+puzzle p3 solutions 1
+puzzle p4 solutions 5
+puzzle p5 solutions 1
+puzzle p6 solutions 1
+puzzle p7 solutions 1
+puzzle p8 solutions 3</code></pre>
+  <p>Six consoles sur huit n'ont qu'une solution : le joueur qui trouve a forcément compris. Les deux plus
+  ouvertes sont celles qui donnent le plus de liberté (deux modifications pour la porte du noyau, trois
+  emplacements vides pour GARDIEN-12). Ce test tourne dans la console du navigateur en ajoutant
+  <code>?check</code> à l'adresse du jeu. À chaque retouche d'un puzzle, on le relance.</p>
+
+  <h2 id="lecons">Trois leçons de conception</h2>
+  <ol>
+    <li><strong>Donner un point de départ.</strong> Un puzzle qui commence par du code à lire est plus accueillant qu'un puzzle qui commence par du code à écrire, sans être plus facile.</li>
+    <li><strong>Limiter pour faire réfléchir.</strong> Le budget de modifications a plus changé le jeu que n'importe quelle nouvelle instruction.</li>
+    <li><strong>Une idée nouvelle par puzzle.</strong> Deux notions nouvelles dans la même console, c'est deux consoles. La courbe de la démo suit cette règle.</li>
+  </ol>
+  <p>Pour comparer avec d'autres approches, notre sélection de <a href="../jeux-de-hacking/">jeux de hacking et de
+  programmation</a> présente Exapunks, TIS-100 et d'autres jeux qui nous ont inspirés. Et pour essayer les
+  consoles vous-même, la <a href="https://studio-flexarion.itch.io/vesper-protocol">démo PC gratuite</a> de <a href="../../vesper-protocol/">Vesper
+  Protocol</a> contient les huit, en une vingtaine de minutes.</p>
+
+  <aside class="callout" id="publier-ailleurs">
+    <h2>Publier ailleurs</h2>
+    <p>Cet article est sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" rel="license">CC BY-NC 4.0</a>.
+    Vous pouvez le republier (dev.to, Hashnode, blog personnel) à condition de citer Flexarion et de pointer vers
+    la version originale avec une URL canonique :</p>
+    <ul>
+      <li><strong>dev.to</strong> : dans l'en-tête de l'article, ajoutez <code>canonical_url: https://flexarion.eu/devlog/game-design-puzzles-debogage/</code>.</li>
+      <li><strong>Hashnode</strong> : dans les réglages de l'article, cochez « Are you republishing? » et collez l'URL ci-dessus comme <em>Original article URL</em>.</li>
+      <li><strong>Autre blog</strong> : ajoutez <code>&lt;link rel="canonical" href="https://flexarion.eu/devlog/game-design-puzzles-debogage/"&gt;</code> dans le <code>&lt;head&gt;</code>.</li>
+    </ul>
+  </aside>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">FLEXARION</p>
+      <p>Studio indépendant de jeux vidéo de science-fiction<br>Aix-en-Provence (13100), France</p>
+    </div>
+    <nav aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="../../studio/">Le studio Flexarion</a></li>
+        <li><a href="../../vesper-protocol/">Vesper Protocol</a></li>
+        <li><a href="../../codex/">Codex de l'univers</a></li>
+        <li><a href="../../demo/">Démo jouable</a></li>
+        <li><a href="../../jouer/">Mini-jeu Vesper : Dérive</a></li>
+        <li><a href="../../devlog/">Devlog</a></li>
+        <li><a href="../../presskit/">Presskit</a></li>
+        <li><a href="../../ressources/">Ressources à télécharger</a></li>
+        <li><a href="../../contact/">Contacter le studio</a></li>
+        <li><a href="../../mentions-legales/">Mentions légales</a></li>
+        <li><a href="../../feed.xml">Flux RSS du devlog</a></li>
+        <li><a href="../../en/">English version</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="wrap footer-social">Suivre le studio : <a href="https://studio-flexarion.itch.io/" rel="me">itch.io</a> · <a href="https://github.com/flexarion-studio" rel="me">GitHub</a> · <a href="https://www.instagram.com/flexarion.studio/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@flexarion.studio" rel="me">TikTok</a> · <a href="https://www.youtube.com/@flexarionstudio" rel="me">YouTube</a> · <a href="https://www.linkedin.com/company/flexarion/" rel="me">LinkedIn</a></p>
+  <p class="wrap edu">Flexarion est un studio fictif imaginé dans le cadre d'un projet pédagogique du BUT Informatique de l'IUT d'Aix-Marseille.<br>Site réalisé par Adam MANKAI, Gabriel GOUIN et Mattéo YANNI.</p>
+</footer>
+</body>
+</html>

@@ -7,12 +7,21 @@
     <description>Le journal de développement de Vesper Protocol, par le studio Flexarion (studio fictif, projet pédagogique du BUT Informatique).</description>
     <language>fr-FR</language>
     <copyright>© 2026 Flexarion — studio fictif</copyright>
-    <lastBuildDate>Fri, 20 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0000</lastBuildDate>
     <image>
       <url>https://flexarion.eu/assets/img/logo-flexarion.png</url>
       <title>Devlog Flexarion</title>
       <link>https://flexarion.eu/devlog/</link>
     </image>
+    <item>
+      <title>Concevoir des puzzles de débogage : le making-of des consoles de Vesper Protocol</title>
+      <link>https://flexarion.eu/devlog/game-design-puzzles-debogage/</link>
+      <guid isPermaLink="true">https://flexarion.eu/devlog/game-design-puzzles-debogage/</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+      <dc:creator>Flexarion</dc:creator>
+      <category>Devlog #7</category>
+      <description>Making-of des consoles de Vesper Protocol : pourquoi on a remplacé la programmation par le débogage, le budget de modifications et la courbe de difficulté.</description>
+    </item>
     <item>
       <title>Ordinateur ternaire : l'histoire du Setun</title>
       <link>https://flexarion.eu/devlog/ordinateur-ternaire-setun/</link>
